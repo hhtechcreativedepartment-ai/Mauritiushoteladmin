@@ -1,4 +1,4 @@
-export type ContentStatus = "draft" | "review" | "published" | "scheduled" | "archived";
+export type ContentStatus = "draft" | "review" | "changes-requested" | "approved" | "scheduled" | "published" | "unpublished" | "archived";
 export type SectionKind = "hero" | "text" | "cards" | "hotel-grid" | "reviews" | "form" | "legal" | "cta" | "gallery" | "facts";
 export type MediaKind = "image" | "video" | "document";
 
@@ -12,6 +12,7 @@ export interface ContentPage {
   id: string; title: string; route: string; template: string; status: ContentStatus;
   updatedAt: string; updatedBy: string; sections: ContentSection[]; seo: SeoFields;
 }
+export interface ContentVersion { id:string; pageId:string; version:number; summary:string; editedBy:string; editedAt:string; snapshot:ContentPage; current:boolean }
 export interface MediaAsset {
   id: string; name: string; kind: MediaKind; src?: string; size: string; dimensions?: string;
   alt: string; rights: "approved" | "review" | "expiring"; usage: number; updatedAt: string;

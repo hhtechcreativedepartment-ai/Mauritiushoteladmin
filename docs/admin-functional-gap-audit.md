@@ -55,8 +55,8 @@ Complete means the current frontend prototype changes typed local state and supp
 |---|---|---|
 | Global command palette and universal search | Static quick links only | Complete frontend prototype with grouped cross-module records, commands, keyboard selection and empty state |
 | Notification centre | Three static decorative notifications | Complete frontend prototype with local persistence, unread count, open-related-record, mark-all-read and delete actions |
-| Approval/version workflows | Missing across most publishing modules | Planned |
-| Autosave/draft recovery | Partial local persistence only | Planned |
+| Approval/version workflows | Missing across most publishing modules | Content page editor complete; hotel/package/offer/global rollout planned |
+| Autosave/draft recovery | Partial local persistence only | Content page fields and sections now persist immediately; other long forms planned |
 | Tasks, quotations and payment ledger | Missing | Planned |
 
 This document is updated after each controlled implementation group; “Planned” must not be interpreted as complete.

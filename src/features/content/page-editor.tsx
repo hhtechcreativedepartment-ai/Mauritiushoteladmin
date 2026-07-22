@@ -10,11 +10,13 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Field, Input, Select, Textarea } from "@/components/forms/form-controls";
 import { ContentContainer } from "@/components/layout/content-container";
+import {useLocalCollection} from "@/hooks/use-local-collection";
+import {ContentWorkflowPanel} from "@/features/content/content-workflow-panel";
 
 const sectionTypes: Array<{value:SectionKind;label:string}> = [{value:"hero",label:"Hero"},{value:"text",label:"Text content"},{value:"cards",label:"Card grid"},{value:"hotel-grid",label:"Hotel grid"},{value:"reviews",label:"Reviews"},{value:"form",label:"Form"},{value:"legal",label:"Legal content"},{value:"cta",label:"Call to action"},{value:"gallery",label:"Gallery"},{value:"facts",label:"Facts / highlights"}];
 
 export function PageEditor({ initialPage, media }: { initialPage: ContentPage; media: MediaAsset[] }) {
-  const [page,setPage] = useState(initialPage);
+  const [page,setPage] = useLocalCollection<ContentPage>(`mhd:content-page:${initialPage.id}`,initialPage);
   const [selectedId,setSelectedId] = useState(initialPage.sections[0]?.id ?? "");
   const [preview,setPreview] = useState<"desktop"|"tablet"|"mobile">("desktop");
   const [adding,setAdding] = useState(false);
@@ -30,6 +32,7 @@ export function PageEditor({ initialPage, media }: { initialPage: ContentPage; m
   const addSection=()=>{const label=sectionTypes.find((item)=>item.value===newType)?.label??"Section";const item:ContentSection={id:`section-${Date.now()}`,name:label,type:newType,eyebrow:"Mauritius Holidays",heading:`New ${label}`,body:"Add approved website content here.",enabled:true,order:page.sections.length+1};setPage((current)=>({...current,sections:[...current.sections,item]}));setSelectedId(item.id);setAdding(false);notify("Section added");};
   const remove=()=>{if(!deleteId)return;setPage((current)=>({...current,sections:current.sections.filter((item)=>item.id!==deleteId).map((item,index)=>({...item,order:index+1}))}));if(selectedId===deleteId)setSelectedId("");setDeleteId(null);notify("Section deleted from this mock session");};
   return <ContentContainer className="editor-container">
+    <ContentWorkflowPanel page={page} onChange={setPage}/>
     <div className="editor-topline"><Link href="/admin/content/pages"><ArrowLeft/>Back to pages</Link><div><Badge>{page.status[0].toUpperCase()+page.status.slice(1)}</Badge><Button variant="outline" onClick={()=>notify("Preview refreshed")}><Eye/>Preview</Button><Button onClick={()=>notify("Page changes saved locally")}><Save/>Save changes</Button></div></div>
     <div className="editor-title"><div><p className="eyebrow">Page editor</p><h1>{page.title}</h1><span>{page.route} · {page.sections.length} audited sections</span></div><Select aria-label="Page status" value={page.status} onChange={(event)=>setPage({...page,status:event.target.value as ContentPage["status"]})}><option value="draft">Draft</option><option value="review">In review</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="archived">Archived</option></Select></div>
     <div className="editor-layout">
