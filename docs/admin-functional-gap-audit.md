@@ -49,4 +49,14 @@ Complete means the current frontend prototype changes typed local state and supp
 - Confirmation and toast patterns exist with inconsistent adoption.
 - The frontend-only boundary is intact: no API, database, payment, upload, email or authorization enforcement exists.
 
+## Extended operational findings
+
+| Capability | Previous state | Current status |
+|---|---|---|
+| Global command palette and universal search | Static quick links only | Complete frontend prototype with grouped cross-module records, commands, keyboard selection and empty state |
+| Notification centre | Three static decorative notifications | Complete frontend prototype with local persistence, unread count, open-related-record, mark-all-read and delete actions |
+| Approval/version workflows | Missing across most publishing modules | Planned |
+| Autosave/draft recovery | Partial local persistence only | Planned |
+| Tasks, quotations and payment ledger | Missing | Planned |
+
 This document is updated after each controlled implementation group; “Planned” must not be interpreted as complete.
