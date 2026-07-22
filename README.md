@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mauritius Hotels Admin
 
-## Getting Started
+A standalone, frontend-only administration workspace for Mauritius Holidays Direct. Phase 1 establishes the professional admin shell, responsive navigation, reusable UI system, mock-service boundary, dashboard, login preview, and future-module route foundations.
 
-First, run the development server:
+## Phase 1 scope
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Branded frontend login at `/login` (demonstration only)
+- Responsive admin shell at `/admin`
+- Collapsible desktop sidebar, tablet rail, and mobile navigation drawer
+- Header search, notifications, profile menu, and breadcrumbs
+- Reusable cards, buttons, inputs, selects, checklists, badges, tables, mobile record cards, modals, drawers, confirmation dialogs, and toast feedback
+- Loading, empty, error, and 404 states
+- Initial dashboard populated through a typed mock service
+- Working placeholder routes for future content, hotel, package, booking, customer, reporting, and administration modules
+
+## Architecture
+
+```text
+src/
+  app/                    Next.js App Router pages, layouts, route states
+  components/
+    feedback/             Loading, empty, error, overlays, and toasts
+    forms/                Labelled form controls and checklists
+    layout/               Admin shell, containers, and page headers
+    tables/               Desktop table and mobile record patterns
+    ui/                   Buttons, cards, and status badges
+  data/mock/              Typed demonstration datasets
+  features/               Dashboard and placeholder module compositions
+  lib/                    Framework-independent helpers
+  services/
+    interfaces/           Replaceable frontend service contracts
+    mock/                 In-memory mock implementations
+  types/                  Shared strict TypeScript models
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The `[...slug]` admin route supplies polished placeholder views for Phase 1 navigation destinations. Future phases can replace individual destinations with dedicated route pages without changing the global shell or shared component system.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Frontend-only limitations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This repository intentionally contains:
 
-## Learn More
+- No API routes or server actions
+- No database, ORM, or persistence layer
+- No backend authentication or authorization
+- No real booking, enquiry, content, upload, payment, or notification operations
+- No imports from the separate customer website project
 
-To learn more about Next.js, take a look at the following resources:
+Login fields and admin actions are visual demonstrations. Data comes from typed local mock files through service interfaces designed to be replaced later by an approved external API implementation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Brand system
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The interface uses the approved assets in `public/brand` and the audited navy/cyan OKLCH palette, Playfair Display headings, Inter operational typography, moderate radii, restrained shadows, and reduced-motion support. Compliance artwork is not used to assert unverified business claims.
 
-## Deploy on Vercel
+## Development
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000/login](http://localhost:3000/login).
+
+Quality checks:
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Responsive targets
+
+The layout is designed for 1440, 1280, 1024, 768, 430, 390, and 360px widths. Breakpoint behavior includes a persistent desktop sidebar, compact tablet rail, mobile drawer, adaptive page actions, responsive cards, and a dedicated mobile alternative to operational tables.
+
+## Repository separation
+
+The customer-facing audit project at `E:\MauritiusHotelWebsite-Audit` is reference-only and must never be edited or used as an application-code dependency. This admin remains an independent Git repository.
