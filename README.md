@@ -29,6 +29,22 @@ Phase 2 replaces the content placeholders with frontend mock management tools ba
 
 All mutations are intentionally limited to the current browser session. They demonstrate frontend workflows and do not update the separate customer website.
 
+## Phase 3: Hotels and Room Management
+
+Phase 3 replaces the hotel catalogue placeholders with audited, frontend-only workflows:
+
+- Ten audited hotel records with search, category/location/status filters, sorting, selection and bulk status actions
+- Add, edit, duplicate, remove and status management using browser-session mock state
+- Hotel overview, supplier reference, slug, star rating, location, categories, visibility and listing order
+- Room types with capacity, children, floor area, beds, room amenities and date-labelled GBP guide prices
+- Hotel amenities grouped across hotel, room, dining, wellness and activity detail sections
+- Version-ready hotel policies with effective and review dates
+- Ordered image, video and attachment references without real file upload
+- Hotel-to-package relationship previews without package availability or pricing logic
+- Dedicated hotel category, location, amenity and cross-hotel room managers
+
+Audited customer-site hotel names and route relationships are represented, but synthesized descriptions, room facts and guide prices remain clearly marked mock data pending supplier approval.
+
 ## Architecture
 
 ```text
@@ -43,6 +59,7 @@ src/
   data/mock/              Typed demonstration datasets
   features/               Dashboard and placeholder module compositions
     content/              Audited page, section and website-structure managers
+    hotels/               Hotel, room, policy, media and taxonomy managers
   lib/                    Framework-independent helpers
   services/
     interfaces/           Replaceable frontend service contracts

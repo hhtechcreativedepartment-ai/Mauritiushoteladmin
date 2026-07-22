@@ -1,0 +1,2 @@
+import type {Metadata} from "next";import {RoomsManager} from "@/features/hotels/taxonomy-managers";import {mockHotelService} from "@/services/mock/mock-hotel-service";
+export const metadata:Metadata={title:"Room types"};export default async function RoomsPage(){const[rooms,hotels]=await Promise.all([mockHotelService.listRooms(),mockHotelService.listHotels()]);return <RoomsManager initialRooms={rooms} hotels={hotels}/>}

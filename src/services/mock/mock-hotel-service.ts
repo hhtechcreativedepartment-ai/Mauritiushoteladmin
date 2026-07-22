@@ -1,0 +1,3 @@
+import { amenities, hotelCategories, hotelLocations, hotels, rooms } from "@/data/mock/hotels";
+import type { HotelService } from "@/services/interfaces/hotel-service";
+export const mockHotelService:HotelService={async listHotels(){return structuredClone(hotels)},async getHotel(id){const hotel=hotels.find((item)=>item.id===id);return hotel?structuredClone(hotel):undefined},async listRooms(){return structuredClone(rooms)},async listCategories(){return structuredClone(hotelCategories)},async listLocations(){return structuredClone(hotelLocations)},async listAmenities(){return structuredClone(amenities)}};
