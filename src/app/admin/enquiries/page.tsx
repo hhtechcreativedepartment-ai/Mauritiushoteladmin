@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{EnquiriesManager}from"@/features/operations/enquiries-manager";import{mockOperationsService}from"@/services/mock/mock-operations-service";export const metadata:Metadata={title:"Enquiry inbox"};export default async function EnquiriesPage(){return <EnquiriesManager initialEnquiries={await mockOperationsService.listEnquiries()}/>}

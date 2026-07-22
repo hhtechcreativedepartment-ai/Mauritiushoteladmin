@@ -1,0 +1,1 @@
+import type{Metadata}from"next";import{BookingsManager}from"@/features/operations/bookings-manager";import{mockOperationsService}from"@/services/mock/mock-operations-service";export const metadata:Metadata={title:"Bookings"};export default async function BookingsPage(){return <BookingsManager initialBookings={await mockOperationsService.listBookings()}/>}

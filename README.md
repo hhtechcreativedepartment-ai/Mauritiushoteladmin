@@ -61,6 +61,19 @@ Phase 4 replaces the package and offer placeholders with frontend-only product w
 
 Package values, prices, availability, benefits and promotional terms are mock operational data. They require supplier and commercial approval before any future publication.
 
+## Phase 5: Bookings and Enquiries
+
+Phase 5 adds frontend-only operational workflows aligned with the audited quote-led customer journey:
+
+- Booking list, creation, detail and editing with search, filters, assignment and bulk status actions
+- Booking, payment and follow-up status management with customer, guest, stay and package details
+- Price breakdowns, internal notes, attachment metadata, cancellation, rescheduling and activity timelines
+- Enquiry inbox with priority, staff assignment, follow-up dates, conversation history and bulk actions
+- Mock reply composer, internal notes, close workflow and enquiry-to-booking conversion with prefilled fields
+- Browser-local persistence through typed mock service boundaries; no customer communication or payment processing
+
+Operational records use fictional contact details and demonstration values. Clearing browser storage restores the seeded mock dataset.
+
 ## Architecture
 
 ```text
@@ -77,6 +90,8 @@ src/
     content/              Audited page, section and website-structure managers
     hotels/               Hotel, room, policy, media and taxonomy managers
     packages/             Package, itinerary, pricing, category and offer managers
+    operations/           Booking and enquiry operational workflows
+  hooks/                  Shared client hooks, including local collection persistence
   lib/                    Framework-independent helpers
   services/
     interfaces/           Replaceable frontend service contracts
@@ -91,12 +106,14 @@ The `[...slug]` admin route supplies polished placeholder views for Phase 1 navi
 This repository intentionally contains:
 
 - No API routes or server actions
-- No database, ORM, or persistence layer
+- No database, ORM, or server persistence layer
 - No backend authentication or authorization
 - No real booking, enquiry, content, upload, payment, or notification operations
 - No imports from the separate customer website project
 
 Login fields and admin actions are visual demonstrations. Data comes from typed local mock files through service interfaces designed to be replaced later by an approved external API implementation.
+
+Phase 5 mutations persist only in the current browser's `localStorage` (`mhd:bookings` and `mhd:enquiries`). Mock replies, attachments and payment statuses are UI records only: they do not send messages, upload files, charge cards or contact external systems.
 
 ## Brand system
 
