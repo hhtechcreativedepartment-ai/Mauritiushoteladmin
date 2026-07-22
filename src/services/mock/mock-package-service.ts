@@ -1,0 +1,2 @@
+import {holidayPackages,packageCategories,promotionalOffers} from "@/data/mock/packages";import type {PackageService} from "@/services/interfaces/package-service";
+export const mockPackageService:PackageService={async listPackages(){return structuredClone(holidayPackages)},async getPackage(id){const item=holidayPackages.find((pkg)=>pkg.id===id);return item?structuredClone(item):undefined},async listCategories(){return structuredClone(packageCategories)},async listOffers(){return structuredClone(promotionalOffers)}};

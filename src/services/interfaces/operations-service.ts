@@ -1,0 +1,1 @@
+import type {Booking,Enquiry} from "@/types/operations";export interface OperationsService{listBookings():Promise<Booking[]>;getBooking(id:string):Promise<Booking|undefined>;listEnquiries():Promise<Enquiry[]>;getEnquiry(id:string):Promise<Enquiry|undefined>}

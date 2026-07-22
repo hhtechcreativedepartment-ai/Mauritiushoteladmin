@@ -1,0 +1,2 @@
+import type { ActivityRecord, AdminUser, CustomerRecord, ReportMetric, RoleRecord, SeoRecord, WebsiteSettings } from "@/types/administration";
+export interface AdministrationService { customers():Promise<CustomerRecord[]>; seo():Promise<SeoRecord[]>; reports():Promise<ReportMetric[]>; users():Promise<AdminUser[]>; roles():Promise<RoleRecord[]>; activity():Promise<ActivityRecord[]>; settings():Promise<WebsiteSettings> }

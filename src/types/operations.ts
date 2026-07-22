@@ -1,0 +1,13 @@
+export type BookingStatus="draft"|"option_held"|"pending_customer"|"pending_supplier"|"confirmed"|"documents_pending"|"ready_to_travel"|"in_travel"|"completed"|"change_requested"|"cancel_requested"|"cancelled";
+export type PaymentStatus="not_required"|"deposit_due"|"deposit_partial"|"deposit_paid"|"balance_due"|"part_paid"|"paid"|"overdue"|"refund_pending"|"part_refunded"|"refunded"|"failed"|"disputed"|"written_off";
+export type EnquiryStatus="new"|"under_review"|"assigned"|"contacted"|"awaiting_customer"|"quote_in_preparation"|"quote_sent"|"negotiating"|"converted"|"closed_lost"|"spam"|"duplicate";
+export type Priority="low"|"normal"|"high"|"urgent";
+export type Channel="email"|"phone"|"whatsapp"|"internal";
+export interface CustomerInfo{id:string;name:string;email:string;phone:string;consentReference:string}
+export interface Guest{id:string;name:string;type:"adult"|"child";age?:number;lead:boolean}
+export interface PriceLine{id:string;label:string;amount:number}
+export interface OperationAttachment{id:string;name:string;type:string;size:string;addedAt:string}
+export interface TimelineEvent{id:string;type:"created"|"status"|"payment"|"response"|"note"|"assignment"|"follow_up"|"document"|"cancellation"|"reschedule"|"conversion";title:string;detail:string;actor:string;timestamp:string;visibility:"customer"|"internal";channel?:Channel}
+export interface Booking{id:string;reference:string;sourceEnquiryId?:string;status:BookingStatus;paymentStatus:PaymentStatus;customer:CustomerInfo;guests:Guest[];hotelId:string;roomId:string;packageId?:string;checkIn:string;checkOut:string;currency:"GBP";priceLines:PriceLine[];paidAmount:number;dueDate:string;supplierReference:string;assignedAdmin:string;followUpDate:string;internalNotes:string[];attachments:OperationAttachment[];timeline:TimelineEvent[];createdAt:string;updatedAt:string}
+export interface CustomerResponse{id:string;channel:Exclude<Channel,"internal">;direction:"inbound"|"outbound";body:string;timestamp:string;author:string}
+export interface Enquiry{id:string;customer:CustomerInfo;status:EnquiryStatus;priority:Priority;source:string;travelFrom:string;travelTo:string;adults:number;children:number;hotelId?:string;roomId?:string;packageId?:string;interest:string;assignedAdmin:string;followUpDate:string;responses:CustomerResponse[];internalNotes:string[];attachments:OperationAttachment[];timeline:TimelineEvent[];createdAt:string;updatedAt:string}

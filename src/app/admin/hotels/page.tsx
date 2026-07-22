@@ -1,0 +1,2 @@
+import type {Metadata} from "next";import {HotelsManager} from "@/features/hotels/hotels-manager";import {mockHotelService} from "@/services/mock/mock-hotel-service";
+export const metadata:Metadata={title:"Hotels"};export default async function HotelsPage(){const [hotels,categories,locations]=await Promise.all([mockHotelService.listHotels(),mockHotelService.listCategories(),mockHotelService.listLocations()]);return <HotelsManager initialHotels={hotels} categories={categories} locations={locations}/>}
