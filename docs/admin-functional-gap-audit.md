@@ -10,7 +10,7 @@ Complete means the current frontend prototype changes typed local state and supp
 | Route | Module | Current state | Missing capability | Operational impact | Recommended implementation | Priority | Completion status |
 |---|---|---|---|---|---|---|---|
 | `/login` | Login | Visual-only | Real session/authentication | No security boundary | Keep explicit frontend preview; future identity provider | Future backend | Not applicable |
-| `/admin` | Dashboard | Partial | Local mutation synchronization, date range | KPIs do not reflect all actions | Derive operational snapshot from shared local collections | High | Planned |
+| `/admin` | Dashboard | Partial | Local KPI synchronization and date range | Metrics do not yet reflect every action | Search/status filter, working pagination, enquiry creation and calendar navigation now complete; derive remaining KPIs locally | High | In progress |
 | `/admin/content/pages` | Pages | Partial | Pagination, advanced dates, archive/restore | Large lists and lifecycle incomplete | Shared list controls and persisted lifecycle actions | Medium | Planned |
 | `/admin/content/pages/[id]` | Page editor | Partial | Unsaved warning, save variants, section-specific schemas | Editing can be abandoned silently | Dirty-state guard and validated save feedback | Medium | Planned |
 | `/admin/content/navigation` | Navigation | Partial | Persistence, dropdown tree validation, confirmation | Session-only structure changes | Persist and validate parent relationships | Medium | Planned |
@@ -38,7 +38,7 @@ Complete means the current frontend prototype changes typed local state and supp
 | `/admin/settings/roles` | Roles | Partial | Action-level permission matrix | Module-level checks too coarse | Add view/create/edit/delete/publish/export/assign/approve/settings matrix | High | Planned |
 | `/admin/settings/activity` | Activity | Partial | Shared action recording, dates/export | Module actions are not synchronized | Shared local activity service | High | Planned |
 | `/admin/settings/website` | Settings | Partial | Branding/timezone/SEO/legal/social/media/user preferences | Configuration coverage incomplete | Extend typed settings groups | Medium | Planned |
-| `/admin/[...slug]` | Placeholder fallback | Inconsistent | Reviews and calendar still resolve to placeholder | Navigation suggests unavailable functionality | Replace operational placeholders with real routes | High | Planned |
+| `/admin/[...slug]` | Placeholder fallback | Inconsistent | Some future destinations still use placeholders | Navigation can suggest unavailable functionality | Reviews and booking calendar replaced; continue replacing operational destinations | High | In progress |
 
 ## Cross-cutting findings
 
