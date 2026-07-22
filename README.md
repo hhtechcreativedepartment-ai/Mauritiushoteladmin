@@ -13,6 +13,22 @@ A standalone, frontend-only administration workspace for Mauritius Holidays Dire
 - Initial dashboard populated through a typed mock service
 - Working placeholder routes for future content, hotel, package, booking, customer, reporting, and administration modules
 
+## Phase 2: Website Content Management
+
+Phase 2 replaces the content placeholders with frontend mock management tools based on the audited customer website rather than a generic CMS:
+
+- Audited page inventory with status, route, template, section count, search and filtering
+- Page editor for the real homepage, listings, detail templates, category, offers, destination, company, contact, quote and legal pages
+- Section add, edit, duplicate, delete, enable/disable and accessible reorder controls
+- Hero, text, card, hotel grid, review, form, legal, CTA, gallery and fact section types
+- Image, video, attachment, button and internal/external link fields
+- Desktop, tablet and mobile content previews
+- Basic per-page SEO title, description, canonical and no-index controls
+- Header navigation, footer column, global section and media-library mock CRUD
+- Media type, alternative text, rights status, usage and file metadata
+
+All mutations are intentionally limited to the current browser session. They demonstrate frontend workflows and do not update the separate customer website.
+
 ## Architecture
 
 ```text
@@ -26,6 +42,7 @@ src/
     ui/                   Buttons, cards, and status badges
   data/mock/              Typed demonstration datasets
   features/               Dashboard and placeholder module compositions
+    content/              Audited page, section and website-structure managers
   lib/                    Framework-independent helpers
   services/
     interfaces/           Replaceable frontend service contracts
