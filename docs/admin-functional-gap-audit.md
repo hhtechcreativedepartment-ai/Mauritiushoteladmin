@@ -31,7 +31,7 @@ Complete means the current frontend prototype changes typed local state and supp
 | `/admin/enquiries/[id]` | Enquiry detail | Partial | Read/unread, quotation, reopen/spam/tags; conversion status sync | Lifecycle not fully represented | Add controlled actions and conversion event | Critical | Planned |
 | `/admin/customers` | Customers | Partial | Add/edit/archive/restore, assignment/date/count filters | Customer records cannot be fully maintained | Persistent CRUD and enriched fields | High | Planned |
 | `/admin/customers/[id]` | Customer profile | Partial | Editable notes/attachments/assignment/follow-up | Profile mostly read-only | Persistent detail actions | High | Planned |
-| `/admin/reviews` | Reviews | Visual-only placeholder | Entire moderation queue | Reviews cannot be moderated | Typed persisted review manager | High | Planned |
+| `/admin/reviews` | Reviews | Complete frontend prototype | Backend moderation/communication | No production enforcement | Typed persisted review manager with search, filters and lifecycle actions | High | Complete |
 | `/admin/seo` | SEO | Partial | Completion score, status/date filters, bulk action | Coverage prioritization limited | Add score, filters and bulk index state | Medium | Planned |
 | `/admin/reports` | Reports | Partial | Functional filters and PDF/print mocks | Report controls do not scope output | Add local filters and browser print/download prototypes | Medium | Planned |
 | `/admin/settings/users` | Admin users | Partial | Full create/edit, filters/pagination, assignment/workload actions | Staff prototype incomplete | Typed user editor with duplicate email validation | High | Planned |

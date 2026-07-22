@@ -7,3 +7,5 @@ export interface AdminUser { id:string; name:string; email:string; role:string; 
 export interface RoleRecord { id:string; name:string; description:string; users:number; permissions:string[] }
 export interface ActivityRecord { id:string; actor:string; action:string; target:string; timestamp:string; category:string }
 export interface WebsiteSettings { brandName:string; phone:string; email:string; address:string; currency:string; dateFormat:string; bookingPrefix:string; defaultAssignee:string; enquiryAlerts:boolean; bookingAlerts:boolean; dailyDigest:boolean }
+export type ReviewStatus="pending"|"approved"|"rejected"|"archived";
+export interface ReviewRecord { id:string; customer:string; hotel:string; rating:number; title:string; body:string; source:string; createdAt:string; status:ReviewStatus; reply?:string }
