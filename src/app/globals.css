@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./homepage-admin.css";
 
 :root {
   --background: oklch(0.98 0.008 230); --foreground: oklch(0.22 0.08 255);
