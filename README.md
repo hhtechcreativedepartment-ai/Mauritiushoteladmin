@@ -45,6 +45,22 @@ Phase 3 replaces the hotel catalogue placeholders with audited, frontend-only wo
 
 Audited customer-site hotel names and route relationships are represented, but synthesized descriptions, room facts and guide prices remain clearly marked mock data pending supplier approval.
 
+## Phase 4: Packages and Offers
+
+Phase 4 replaces the package and offer placeholders with frontend-only product workflows based on the audited `/offers` composition and recommended content model:
+
+- Package catalogue with search, status/category/hotel filters, selection and bulk status actions
+- Add, edit, duplicate and remove package workflows using browser-session mock state
+- Package categories, duration, board basis, sales dates and travel dates
+- Included hotel and eligible room relationships using the Phase 3 catalogue
+- Dated GBP guide prices, occupancy basis and like-for-like previous-price fields
+- Ordered day-by-day itinerary, inclusions, exclusions and package terms
+- Image and video references without real uploads
+- Promotional offers with badges, headlines, priorities, start/end dates and publish status
+- Offer-to-package and offer-to-hotel relationships
+
+Package values, prices, availability, benefits and promotional terms are mock operational data. They require supplier and commercial approval before any future publication.
+
 ## Architecture
 
 ```text
@@ -60,6 +76,7 @@ src/
   features/               Dashboard and placeholder module compositions
     content/              Audited page, section and website-structure managers
     hotels/               Hotel, room, policy, media and taxonomy managers
+    packages/             Package, itinerary, pricing, category and offer managers
   lib/                    Framework-independent helpers
   services/
     interfaces/           Replaceable frontend service contracts

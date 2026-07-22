@@ -1,0 +1,2 @@
+import type {Metadata} from "next";import {OffersManager} from "@/features/packages/package-aux-managers";import {mockPackageService} from "@/services/mock/mock-package-service";import {mockHotelService} from "@/services/mock/mock-hotel-service";
+export const metadata:Metadata={title:"Promotional offers"};export default async function OffersPage(){const[offers,packages,hotels]=await Promise.all([mockPackageService.listOffers(),mockPackageService.listPackages(),mockHotelService.listHotels()]);return <OffersManager initialOffers={offers} packages={packages} hotels={hotels}/>}

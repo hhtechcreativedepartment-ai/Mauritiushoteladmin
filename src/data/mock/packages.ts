@@ -1,0 +1,28 @@
+import type {HolidayPackage,ItineraryDay,PackageCategory,PackageMedia,PackageStatus,PromotionalOffer} from "@/types/package";
+export const packageCategories:PackageCategory[]=[
+ {id:"pkg-cat-honeymoon",name:"Honeymoon",slug:"honeymoon",description:"Romantic Mauritius package grouping.",status:"active",packageCount:2,order:1},
+ {id:"pkg-cat-family",name:"Family",slug:"family",description:"Family-focused Mauritius holiday packages.",status:"active",packageCount:2,order:2},
+ {id:"pkg-cat-all-inclusive",name:"All Inclusive",slug:"all-inclusive",description:"Packages with an all-inclusive board basis.",status:"active",packageCount:2,order:3},
+ {id:"pkg-cat-golf",name:"Golf",slug:"golf",description:"Hotel and golf holiday combinations.",status:"active",packageCount:1,order:4},
+ {id:"pkg-cat-twin-centre",name:"Twin Centre",slug:"twin-centre",description:"Multi-stay itinerary category; requires operational approval.",status:"inactive",packageCount:0,order:5},
+];
+const itinerary=(id:string,nights:number,hotel:string):ItineraryDay[]=>[
+ {id:`${id}-day-1`,day:1,title:"Arrive in Mauritius",description:"Mock arrival and hotel transfer itinerary content.",location:hotel},
+ {id:`${id}-day-2`,day:2,title:"Island time",description:"Enjoy the selected hotel facilities and included board basis.",location:hotel},
+ {id:`${id}-day-${nights}`,day:nights,title:"Departure",description:"Mock checkout and airport transfer information.",location:"Mauritius airport"},
+];
+const media=(id:string):PackageMedia[]=>[{id:`${id}-image`,type:"image",name:"Package hero image",source:"Mock media reference",alt:"Approved package image required",order:1},{id:`${id}-video`,type:"video",name:"Mauritius package film",source:"https://example.invalid/video",alt:"Package destination film",order:2}];
+const defs:Array<[string,string,string,string,number,string,string[],string[],PackageStatus,number,number?]>=[
+ ["pkg-island-escape","Mauritius Island Escape","MHD-PKG-101","pkg-cat-all-inclusive",7,"All Inclusive",["veranda-grand-baie"],["veranda-grand-baie-deluxe"],"active",1899,2199],
+ ["pkg-honeymoon-7n","Mauritius Honeymoon","MHD-PKG-102","pkg-cat-honeymoon",7,"Half Board",["lux-belle-mare"],["lux-belle-mare-deluxe"],"active",2499,2799],
+ ["pkg-family-10n","Family Mauritius Holiday","MHD-PKG-103","pkg-cat-family",10,"Half Board",["long-beach"],["long-beach-family"],"active",3299,3599],
+ ["pkg-golf-escape","Mauritius Golf Escape","MHD-PKG-104","pkg-cat-golf",7,"Half Board",["constance-belle-mare"],["constance-belle-mare-deluxe"],"scheduled",2899,3199],
+ ["pkg-luxury-east-coast","Luxury East Coast Retreat","MHD-PKG-105","pkg-cat-honeymoon",10,"Breakfast",["shangri-la-le-touessrok"],["shangri-la-le-touessrok-deluxe"],"draft",4199],
+ ["pkg-family-all-inclusive","Family All Inclusive","MHD-PKG-106","pkg-cat-family",7,"All Inclusive",["heritage-awali"],["heritage-awali-family"],"inactive",2799,2999],
+];
+export const holidayPackages:HolidayPackage[]=defs.map(([id,title,code,categoryId,durationNights,boardBasis,hotelIds,roomIds,status,amount,previousAmount],index)=>({id,title,code,slug:id.replace(/^pkg-/,""),status,categoryId,durationNights,summary:`Structured mock ${title.toLowerCase()} package for the audited offers workflow.`,description:"Frontend demonstration content. Dates, availability, pricing, inclusions and supplier terms require operational approval before publication.",hotelIds,roomIds,boardBasis,travelFrom:"01 Sep 2026",travelTo:"30 Apr 2027",sellFrom:"22 Jul 2026",sellTo:"31 Dec 2026",prices:[{id:`${id}-price`,currency:"GBP",amount,previousAmount,basis:"per person",validFrom:"01 Sep 2026",validTo:"30 Nov 2026",occupancy:"2 adults sharing"}],itinerary:itinerary(id,durationNights,title),inclusions:["Return economy flights","Selected hotel accommodation",`${boardBasis} board basis`,`Airport transfers`],exclusions:["Travel insurance","Personal expenses","Optional excursions"],terms:"Mock package terms. Prices are guide values and subject to supplier confirmation, flight availability and approved booking conditions.",media:media(id),featured:index<3,updatedAt:index<2?"22 Jul 2026":"19 Jul 2026",updatedBy:index%2?"Amira Patel":"Maya Shah"}));
+export const promotionalOffers:PromotionalOffer[]=[
+ {id:"offer-early-booking",title:"Early Booking Offer",code:"EARLY27",status:"active",badge:"Save up to £300",headline:"Book early for winter sun",description:"Audited promotional-card style content using mock values pending commercial approval.",startDate:"01 Jul 2026",endDate:"30 Sep 2026",priority:1,packageIds:["pkg-island-escape","pkg-family-10n"],hotelIds:["veranda-grand-baie","long-beach"],terms:"Mock promotional terms apply.",featured:true,updatedAt:"22 Jul 2026"},
+ {id:"offer-honeymoon",title:"Honeymoon Extras",code:"HONEYMOON",status:"scheduled",badge:"Couples offer",headline:"More for your Mauritius honeymoon",description:"Promotional content related to honeymoon packages and hotels.",startDate:"01 Aug 2026",endDate:"31 Dec 2026",priority:2,packageIds:["pkg-honeymoon-7n"],hotelIds:["lux-belle-mare","shangri-la-le-touessrok"],terms:"Subject to eligible rooms and approved supplier benefits.",featured:true,updatedAt:"20 Jul 2026"},
+ {id:"offer-long-beach",title:"Long Beach Highlight",code:"LONGBEACH",status:"draft",badge:"Featured hotel",headline:"Long Beach Mauritius family escape",description:"Represents the audited highlighted Long Beach promotion block.",startDate:"15 Aug 2026",endDate:"15 Nov 2026",priority:3,packageIds:["pkg-family-10n"],hotelIds:["long-beach"],terms:"Mock promotional content only.",featured:false,updatedAt:"18 Jul 2026"},
+];
