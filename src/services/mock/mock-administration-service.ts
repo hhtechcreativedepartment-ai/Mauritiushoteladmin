@@ -1,0 +1,3 @@
+import { mockActivity,mockCustomers,mockReportMetrics,mockRoles,mockSeoRecords,mockUsers,mockWebsiteSettings } from "@/data/mock/administration";
+import type { AdministrationService } from "@/services/interfaces/administration-service";
+export const mockAdministrationService:AdministrationService={customers:async()=>structuredClone(mockCustomers),seo:async()=>structuredClone(mockSeoRecords),reports:async()=>structuredClone(mockReportMetrics),users:async()=>structuredClone(mockUsers),roles:async()=>structuredClone(mockRoles),activity:async()=>structuredClone(mockActivity),settings:async()=>structuredClone(mockWebsiteSettings)};

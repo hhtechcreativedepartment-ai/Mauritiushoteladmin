@@ -74,6 +74,19 @@ Phase 5 adds frontend-only operational workflows aligned with the audited quote-
 
 Operational records use fictional contact details and demonstration values. Clearing browser storage restores the seeded mock dataset.
 
+## Phase 6: Customers, SEO, Reports and Administration
+
+Phase 6 completes the frontend operational administration layer:
+
+- Customer directory and profiles with booking/enquiry history, notes, tags, attachment metadata and communication timelines
+- SEO coverage workspace for audited pages, hotels and categories with title, description, social image, canonical and index controls
+- Mock booking, conversion, hotel, package, revenue, cancellation and source reporting
+- Admin-user lifecycle, roles, visual permission matrices and activity-log prototypes
+- Website contacts, booking defaults, currency, date format and notification preferences
+- Browser-local persistence for editable prototypes through typed mock-service boundaries
+
+Users and permissions are visual prototypes only. Production use requires backend authentication, authorization and immutable audit enforcement.
+
 ## Architecture
 
 ```text
@@ -91,6 +104,7 @@ src/
     hotels/               Hotel, room, policy, media and taxonomy managers
     packages/             Package, itinerary, pricing, category and offer managers
     operations/           Booking and enquiry operational workflows
+    administration/       Customers, SEO, reports, users, roles and settings
   hooks/                  Shared client hooks, including local collection persistence
   lib/                    Framework-independent helpers
   services/
@@ -114,6 +128,8 @@ This repository intentionally contains:
 Login fields and admin actions are visual demonstrations. Data comes from typed local mock files through service interfaces designed to be replaced later by an approved external API implementation.
 
 Phase 5 mutations persist only in the current browser's `localStorage` (`mhd:bookings` and `mhd:enquiries`). Mock replies, attachments and payment statuses are UI records only: they do not send messages, upload files, charge cards or contact external systems.
+
+Phase 6 customer, SEO, user, role and website-setting changes also remain browser-local. Report values are fictional demonstrations and must not be treated as financial or performance records.
 
 ## Brand system
 
