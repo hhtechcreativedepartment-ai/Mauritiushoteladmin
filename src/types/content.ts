@@ -7,7 +7,9 @@ export interface ContentSection {
   id: string; name: string; type: SectionKind; eyebrow: string; heading: string; body: string;
   mediaId?: string; videoUrl?: string; attachmentId?: string; buttonLabel?: string; buttonUrl?: string;
   enabled: boolean; order: number;
+  items?: ContentItem[]; settings?: Record<string,string|number|boolean>;
 }
+export interface ContentItem { id:string; title:string; subtitle:string; body:string; value?:string; mediaId?:string; relationId?:string; link?:string; enabled:boolean }
 export interface ContentPage {
   id: string; title: string; route: string; template: string; status: ContentStatus;
   updatedAt: string; updatedBy: string; sections: ContentSection[]; seo: SeoFields;

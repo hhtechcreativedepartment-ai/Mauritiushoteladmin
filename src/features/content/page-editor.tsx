@@ -12,6 +12,7 @@ import { Field, Input, Select, Textarea } from "@/components/forms/form-controls
 import { ContentContainer } from "@/components/layout/content-container";
 import {useLocalCollection} from "@/hooks/use-local-collection";
 import {ContentWorkflowPanel} from "@/features/content/content-workflow-panel";
+import {HomepageSectionFields} from "@/features/content/homepage-section-fields";
 
 const sectionTypes: Array<{value:SectionKind;label:string}> = [{value:"hero",label:"Hero"},{value:"text",label:"Text content"},{value:"cards",label:"Card grid"},{value:"hotel-grid",label:"Hotel grid"},{value:"reviews",label:"Reviews"},{value:"form",label:"Form"},{value:"legal",label:"Legal content"},{value:"cta",label:"Call to action"},{value:"gallery",label:"Gallery"},{value:"facts",label:"Facts / highlights"}];
 
@@ -24,6 +25,8 @@ export function PageEditor({ initialPage, media }: { initialPage: ContentPage; m
   const [deleteId,setDeleteId] = useState<string | null>(null);
   const [toast,setToast] = useState("");
   const selected = page.sections.find((item)=>item.id===selectedId);
+  const initialSelected=initialPage.sections.find((item)=>item.id===selectedId);
+  const managedSelected=selected&&!selected.items&&initialSelected?{...selected,items:initialSelected.items,settings:initialSelected.settings}:selected;
   const ordered = useMemo(()=>[...page.sections].sort((a,b)=>a.order-b.order),[page.sections]);
   const notify=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(""),2600)};
   const updateSelected=(patch:Partial<ContentSection>)=>setPage((current)=>({...current,sections:current.sections.map((item)=>item.id===selectedId?{...item,...patch}:item),updatedAt:"Just now"}));
@@ -33,6 +36,7 @@ export function PageEditor({ initialPage, media }: { initialPage: ContentPage; m
   const remove=()=>{if(!deleteId)return;setPage((current)=>({...current,sections:current.sections.filter((item)=>item.id!==deleteId).map((item,index)=>({...item,order:index+1}))}));if(selectedId===deleteId)setSelectedId("");setDeleteId(null);notify("Section deleted from this mock session");};
   return <ContentContainer className="editor-container">
     <ContentWorkflowPanel page={page} onChange={setPage}/>
+    {initialPage.id==="home"&&managedSelected&&<Card className="homepage-manager"><CardHeader><div><h2>Homepage {managedSelected.name} management</h2><p>Structured fields mapped to the audited homepage section.</p></div></CardHeader><CardContent><HomepageSectionFields section={managedSelected} media={media} onChange={updateSelected}/></CardContent></Card>}
     <div className="editor-topline"><Link href="/admin/content/pages"><ArrowLeft/>Back to pages</Link><div><Badge>{page.status[0].toUpperCase()+page.status.slice(1)}</Badge><Button variant="outline" onClick={()=>notify("Preview refreshed")}><Eye/>Preview</Button><Button onClick={()=>notify("Page changes saved locally")}><Save/>Save changes</Button></div></div>
     <div className="editor-title"><div><p className="eyebrow">Page editor</p><h1>{page.title}</h1><span>{page.route} · {page.sections.length} audited sections</span></div><Select aria-label="Page status" value={page.status} onChange={(event)=>setPage({...page,status:event.target.value as ContentPage["status"]})}><option value="draft">Draft</option><option value="review">In review</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="archived">Archived</option></Select></div>
     <div className="editor-layout">
